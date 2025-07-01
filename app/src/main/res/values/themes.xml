@@ -1,0 +1,9 @@
+<resources>
+    <style name="Base.Theme.VoronoiApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="alertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    </style>
+    <style name="Theme.VoronoiApp" parent="Base.Theme.VoronoiApp">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

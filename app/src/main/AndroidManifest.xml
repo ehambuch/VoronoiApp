@@ -15,7 +15,8 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:largeHeap="true"
-        android:theme="@style/Theme.Material3.DayNight"
+        android:appCategory="productivity"
+        android:theme="@style/Theme.VoronoiApp"
         android:fullBackupContent="true" android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         tools:targetApi="TIRAMISU">
@@ -31,7 +32,7 @@
 
         <activity
             android:name=".VoronoiMain"
-            android:exported="true">
+            android:exported="true" android:theme="@style/Theme.VoronoiApp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

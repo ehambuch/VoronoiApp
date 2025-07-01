@@ -18,7 +18,6 @@ import android.provider.MediaStore;
 import android.text.format.DateFormat;
 import android.util.Log;
 import android.view.Menu;
-import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
@@ -50,8 +49,6 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import de.hambuch.voronoiapp.algo.ConvexHull;
 import de.hambuch.voronoiapp.algo.DelaunayTriangulation;
@@ -76,6 +73,7 @@ import de.hambuch.voronoiapp.geometry.Point;
  * <li>1.13.0 (17/18): Android 14, Material 3 Design, Removed some functions, Export SVG</li>
  * <li>1.14.0 (19): Support for filled diagrams</li>
  * <li>1.15.0 (20): Select media image with new Android Image Picker, Min SDK = 28</li>
+ * <li>1.16.0 (22): Update Android 15</li>
  * </ol>
  * @author Eric Hambuch (erichambuch@googlemail.com)
  */
@@ -85,22 +83,23 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 	private VoronoiView voronoiView;
 	private Point pointInMove;
 	private boolean deleteMode = false;
-	private Menu menu;
 
 	private ActivityResultLauncher<PickVisualMediaRequest> loadImageLauncher;
-	private final ExecutorService executors = Executors.newFixedThreadPool(1);
 
 	/** Called when the activity is first created. */
 	@Override
 	public void onCreate(@Nullable Bundle savedInstanceState) {
+		// Randloses Display ab Android 15
+		//EdgeToEdge.enable(this);
 		super.onCreate(savedInstanceState);
 
 		setContentView(R.layout.main);
+		setSupportActionBar(findViewById(R.id.topAppBar));
 
 		voronoiView = (VoronoiView) findViewById(R.id.voronoiview);
 		voronoiView.setOnTouchListener(this);
 		voronoiView.setTriangulation(triangulation);
-		registerForContextMenu(voronoiView);
+		//registerForContextMenu(voronoiView);
 		((ChipGroup)findViewById(R.id.chipGroup)).setOnCheckedStateChangeListener((group, checkedIds) -> {
 			final Set<VoronoiView.DrawableElement> drawableElementSet = new HashSet<>();
 			if(checkedIds.contains(R.id.filter_voronoi))
@@ -164,11 +163,9 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 		}
 	}
 
-	/** Create a new options menu from XML resource */
+	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
-		MenuInflater inflater = getMenuInflater();
-		inflater.inflate(R.menu.options_menu, menu);
-		this.menu = menu;
+		getMenuInflater().inflate(R.menu.options_menu, menu);
 		return true;
 	}
 
@@ -375,8 +372,13 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 	 * Load background from gallery.
 	 */
 	private void loadBackground() {
-		loadImageLauncher.launch(new PickVisualMediaRequest.Builder()
-				.setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
+		try {
+			loadImageLauncher.launch(new PickVisualMediaRequest.Builder()
+					.setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
+		} catch (Exception e) {
+			Log.e(VoronoiApp.APPNAME, "Error image picker", e);
+			Toast.makeText(this, R.string.error_loadimage, Toast.LENGTH_LONG).show();
+		}
 	}
 
 	private void shareImage() {

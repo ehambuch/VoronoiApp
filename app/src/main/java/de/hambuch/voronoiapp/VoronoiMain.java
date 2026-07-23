@@ -24,6 +24,7 @@ import android.view.View;
 import android.view.View.OnTouchListener;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -74,6 +75,8 @@ import de.hambuch.voronoiapp.geometry.Point;
  * <li>1.14.0 (19): Support for filled diagrams</li>
  * <li>1.15.0 (20): Select media image with new Android Image Picker, Min SDK = 28</li>
  * <li>1.16.0 (22): Update Android 15</li>
+ * <li>1.17.0 (23): Update Android 16, borderless display</li>
+ * <li>1.18.0 (24): Updte Android 17</li>
  * </ol>
  * @author Eric Hambuch (erichambuch@googlemail.com)
  */
@@ -89,12 +92,11 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 	/** Called when the activity is first created. */
 	@Override
 	public void onCreate(@Nullable Bundle savedInstanceState) {
-		// Randloses Display ab Android 15
-		//EdgeToEdge.enable(this);
+		EdgeToEdge.enable(this);
 		super.onCreate(savedInstanceState);
 
 		setContentView(R.layout.main);
-		setSupportActionBar(findViewById(R.id.topAppBar));
+		setSupportActionBar(findViewById(R.id.appBar));
 
 		voronoiView = (VoronoiView) findViewById(R.id.voronoiview);
 		voronoiView.setOnTouchListener(this);

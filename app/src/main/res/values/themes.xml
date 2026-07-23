@@ -1,5 +1,5 @@
 <resources>
-    <style name="Base.Theme.VoronoiApp" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.VoronoiApp" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
         <item name="alertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
     </style>
     <style name="Theme.VoronoiApp" parent="Base.Theme.VoronoiApp">

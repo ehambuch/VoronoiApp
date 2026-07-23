@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
@@ -8,14 +8,13 @@
 	tools:context=".VoronoiMain">
 
 
-
 	<de.hambuch.voronoiapp.VoronoiView
 		android:id="@+id/voronoiview"
 		android:layout_width="fill_parent"
 		android:layout_height="fill_parent"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+		app:layout_constraintTop_toBottomOf="@id/appBar"
 		app:layout_constraintBottom_toBottomOf="parent"
 		/>
 
@@ -25,7 +24,7 @@
 		android:layout_height="wrap_content"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appBarLayout">
+		app:layout_constraintTop_toBottomOf="@id/appBar">
 		<com.google.android.material.chip.ChipGroup
 			android:id="@+id/chipGroup"
 			android:layout_width="wrap_content"
@@ -92,20 +91,33 @@
 	</HorizontalScrollView>
 
 	<!-- at the end to displayed on top! -->
-	<com.google.android.material.appbar.AppBarLayout
+	<!-- TODO https://stackoverflow.com/questions/53682200/how-to-implement-new-material-bottomappbar-as-bottomnavigationview
+	or https://androidapps-development-blogs.medium.com/bottom-app-bars-android-material-design-27ac504b1737-->
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:id="@+id/container_layout"
 		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:fitsSystemWindows="true"
+		android:layout_height="match_parent"
+		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		android:id="@+id/appBarLayout">
+		app:layout_constraintTop_toTopOf="parent">
 
-		<com.google.android.material.appbar.MaterialToolbar
-			android:id="@+id/topAppBar"
+		<com.google.android.material.bottomappbar.BottomAppBar
+			android:id="@+id/appBar"
+			android:layout_gravity="bottom"
 			android:layout_width="match_parent"
-			android:layout_height="?attr/actionBarSize"
-			app:title="@string/app_name" />
+			android:layout_height="wrap_content"
+			app:fabCradleMargin="8dp"
+			app:fabAlignmentMode="end"
+			app:fabAnimationMode="slide"
+			app:navigationIcon="@android:drawable/ic_menu_zoom"
+			app:fabCradleRoundedCornerRadius="24dp"/>
 
-	</com.google.android.material.appbar.AppBarLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+		<com.google.android.material.floatingactionbutton.FloatingActionButton
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:src="@android:drawable/ic_menu_add"
+			app:layout_anchor="@id/appBar" />
+
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

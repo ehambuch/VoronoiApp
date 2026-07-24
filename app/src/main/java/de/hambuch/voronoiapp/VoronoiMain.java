@@ -17,6 +17,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.format.DateFormat;
 import android.util.Log;
+import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -32,8 +33,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.gms.oss.licenses.OssLicensesMenuActivity;
+import com.google.android.gms.oss.licenses.v2.OssLicensesMenuActivity;
+import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
@@ -76,7 +81,7 @@ import de.hambuch.voronoiapp.geometry.Point;
  * <li>1.15.0 (20): Select media image with new Android Image Picker, Min SDK = 28</li>
  * <li>1.16.0 (22): Update Android 15</li>
  * <li>1.17.0 (23): Update Android 16, borderless display</li>
- * <li>1.18.0 (24): Updte Android 17</li>
+ * <li>1.18.0 (24/25): Updte Android 17</li>
  * </ol>
  * @author Eric Hambuch (erichambuch@googlemail.com)
  */
@@ -86,6 +91,8 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 	private VoronoiView voronoiView;
 	private Point pointInMove;
 	private boolean deleteMode = false;
+
+	private GestureDetector gestureDetector;
 
 	private ActivityResultLauncher<PickVisualMediaRequest> loadImageLauncher;
 
@@ -98,9 +105,23 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 		setContentView(R.layout.main);
 		setSupportActionBar(findViewById(R.id.appBar));
 
+		gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+			@Override
+			public void onLongPress(@NonNull MotionEvent e) {
+				toggleBottomAppBar();
+			}
+		});
+
 		voronoiView = (VoronoiView) findViewById(R.id.voronoiview);
 		voronoiView.setOnTouchListener(this);
 		voronoiView.setTriangulation(triangulation);
+
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.horizontalChips), (v, windowInsets) -> {
+			Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+			v.setPadding(v.getPaddingLeft(), insets.top, v.getPaddingRight(), v.getPaddingBottom());
+			return windowInsets;
+		});
+
 		//registerForContextMenu(voronoiView);
 		((ChipGroup)findViewById(R.id.chipGroup)).setOnCheckedStateChangeListener((group, checkedIds) -> {
 			final Set<VoronoiView.DrawableElement> drawableElementSet = new HashSet<>();
@@ -201,6 +222,7 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 
 	@Override
 	public boolean onTouch(View v, MotionEvent event) {
+		gestureDetector.onTouchEvent(event);
 		voronoiView.performClick();
 		if (event.getAction() == MotionEvent.ACTION_UP) {
 			if ( deleteMode ) {
@@ -282,6 +304,15 @@ public class VoronoiMain extends AppCompatActivity implements OnTouchListener {
 			else
 				setTitle(R.string.app_name);
 		
+	}
+
+	private void toggleBottomAppBar() {
+		final BottomAppBar appBar = findViewById(R.id.appBar);
+		if (appBar.getTranslationY() == 0) {
+			appBar.performHide();
+		} else {
+			appBar.performShow();
+		}
 	}
 
 	private void showRateGooglePlay() {

@@ -9,6 +9,9 @@
 
 # Add any project specific keep options here:
 
+-dontwarn androidx.window.extensions.**
+-dontwarn androidx.window.sidecar.**
+
 # If your project uses WebView with JS, uncomment the following
 # and specify the fully qualified class name to the JavaScript interface
 # class:
@@ -17,3 +20,12 @@
 #}
 -keepattributes LineNumberTable,SourceFile
 -renamesourcefileattribute SourceFile
+
+# Fix for VerifyError: Verifier rejected class ... copy-cat1 type=Undefined
+-keep class de.hambuch.voronoiapp.algo.** { *; }
+-keep class de.hambuch.voronoiapp.geometry.** { *; }
+-keepclassmembers class de.hambuch.voronoiapp.algo.** { *; }
+-keepclassmembers class de.hambuch.voronoiapp.geometry.** { *; }
+
+# Disable optimizations for the core algorithms to avoid invalid bytecode generation
+-optimizations !code/allocation/variable

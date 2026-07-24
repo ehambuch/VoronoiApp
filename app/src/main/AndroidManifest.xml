@@ -39,11 +39,9 @@
             </intent-filter>
         </activity>
         <activity android:exported="false"
-            android:name="com.google.android.gms.oss.licenses.OssLicensesMenuActivity"
-            android:theme="@style/Theme.VoronoiApp" />
-        <activity android:exported="false"
-            android:name="com.google.android.gms.oss.licenses.OssLicensesActivity"
-            android:theme="@style/Theme.VoronoiApp" />
+            android:name="com.google.android.gms.oss.licenses.v2.OssLicensesMenuActivity"
+            android:theme="@style/Theme.VoronoiApp"
+            tools:replace="android:theme" />
 
         <!-- Photo Picker -->
         <service android:name="com.google.android.gms.metadata.ModuleDependencies"

@@ -1,123 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:fitsSystemWindows="true"
 	tools:context=".VoronoiMain">
 
-
-	<de.hambuch.voronoiapp.VoronoiView
-		android:id="@+id/voronoiview"
-		android:layout_width="fill_parent"
-		android:layout_height="fill_parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appBar"
-		app:layout_constraintBottom_toBottomOf="parent"
-		/>
-
-	<HorizontalScrollView
-		android:id="@+id/horizontalChips"
+	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appBar">
-		<com.google.android.material.chip.ChipGroup
-			android:id="@+id/chipGroup"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:paddingStart="2dp"
-			android:paddingEnd="2dp"
-			app:singleLine="true"
-			app:selectionRequired="true">
+		android:layout_height="match_parent">
 
-			<com.google.android.material.chip.Chip
-				android:id="@+id/filter_voronoi"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				style="@style/Widget.Material3.Chip.Filter"
-				android:checked="true"
-				android:contentDescription="@string/text_voronoi"
-				android:text="@string/text_voronoi"/>
+		<de.hambuch.voronoiapp.VoronoiView
+			android:id="@+id/voronoiview"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
-			<com.google.android.material.chip.Chip
-				android:id="@+id/filter_voronoicolor"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				style="@style/Widget.Material3.Chip.Filter"
-				android:checked="false"
-				android:contentDescription="@string/text_voronoicolor"
-				android:text="@string/text_voronoicolor"/>
-
-			<com.google.android.material.chip.Chip
-				android:id="@+id/filter_delaunay"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				style="@style/Widget.Material3.Chip.Filter"
-				android:checked="false"
-				android:contentDescription="@string/text_delaunay"
-				android:text="@string/text_delaunay"/>
-
-			<com.google.android.material.chip.Chip
-				android:id="@+id/filter_delaunaycolor"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				style="@style/Widget.Material3.Chip.Filter"
-				android:checked="false"
-				android:contentDescription="@string/text_voronoicolor"
-				android:text="@string/text_voronoicolor"/>
-
-			<com.google.android.material.chip.Chip
-				android:id="@+id/filter_convex"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				style="@style/Widget.Material3.Chip.Filter"
-				android:checked="false"
-				android:contentDescription="@string/text_convex"
-				android:text="@string/text_convex"/>
-
-			<com.google.android.material.chip.Chip
-				android:id="@+id/filter_circle"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				style="@style/Widget.Material3.Chip.Filter"
-				android:checked="false"
-				android:contentDescription="@string/text_circle"
-				android:text="@string/text_circle"/>
-		</com.google.android.material.chip.ChipGroup>
-	</HorizontalScrollView>
-
-	<!-- at the end to displayed on top! -->
-	<!-- TODO https://stackoverflow.com/questions/53682200/how-to-implement-new-material-bottomappbar-as-bottomnavigationview
-	or https://androidapps-development-blogs.medium.com/bottom-app-bars-android-material-design-27ac504b1737-->
-	<androidx.coordinatorlayout.widget.CoordinatorLayout
-		android:id="@+id/container_layout"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toTopOf="parent">
-
-		<com.google.android.material.bottomappbar.BottomAppBar
-			android:id="@+id/appBar"
-			android:layout_gravity="bottom"
+		<HorizontalScrollView
+			android:id="@+id/horizontalChips"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			app:fabCradleMargin="8dp"
-			app:fabAlignmentMode="end"
-			app:fabAnimationMode="slide"
-			app:navigationIcon="@android:drawable/ic_menu_zoom"
-			app:fabCradleRoundedCornerRadius="24dp"/>
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent">
 
-		<com.google.android.material.floatingactionbutton.FloatingActionButton
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:src="@android:drawable/ic_menu_add"
-			app:layout_anchor="@id/appBar" />
+			<com.google.android.material.chip.ChipGroup
+				android:id="@+id/chipGroup"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:paddingStart="2dp"
+				android:paddingEnd="2dp"
+				app:selectionRequired="true"
+				app:singleLine="true">
 
-	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+				<com.google.android.material.chip.Chip
+					android:id="@+id/filter_voronoi"
+					style="@style/Widget.Material3.Chip.Filter"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="true"
+					android:contentDescription="@string/text_voronoi"
+					android:text="@string/text_voronoi" />
+
+				<com.google.android.material.chip.Chip
+					android:id="@+id/filter_voronoicolor"
+					style="@style/Widget.Material3.Chip.Filter"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="false"
+					android:contentDescription="@string/text_voronoicolor"
+					android:text="@string/text_voronoicolor" />
+
+				<com.google.android.material.chip.Chip
+					android:id="@+id/filter_delaunay"
+					style="@style/Widget.Material3.Chip.Filter"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="false"
+					android:contentDescription="@string/text_delaunay"
+					android:text="@string/text_delaunay" />
+
+				<com.google.android.material.chip.Chip
+					android:id="@+id/filter_delaunaycolor"
+					style="@style/Widget.Material3.Chip.Filter"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="false"
+					android:contentDescription="@string/text_voronoicolor"
+					android:text="@string/text_voronoicolor" />
+
+				<com.google.android.material.chip.Chip
+					android:id="@+id/filter_convex"
+					style="@style/Widget.Material3.Chip.Filter"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="false"
+					android:contentDescription="@string/text_convex"
+					android:text="@string/text_convex" />
+
+				<com.google.android.material.chip.Chip
+					android:id="@+id/filter_circle"
+					style="@style/Widget.Material3.Chip.Filter"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="false"
+					android:contentDescription="@string/text_circle"
+					android:text="@string/text_circle" />
+			</com.google.android.material.chip.ChipGroup>
+		</HorizontalScrollView>
+	</androidx.constraintlayout.widget.ConstraintLayout>
+
+	<com.google.android.material.bottomappbar.BottomAppBar
+		android:id="@+id/appBar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_gravity="bottom"
+		app:menuAlignmentMode="auto"
+		app:hideOnScroll="true"
+		/>
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

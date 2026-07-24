@@ -9,14 +9,14 @@ android {
         minSdkVersion 28
         targetSdkVersion 37
         compileSdk 37
-        versionCode 24
+        versionCode 25
         versionName '1.18.0'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release {
             minifyEnabled true
-            proguardFiles 'proguard-android-optimize.txt', 'proguard-rules.pro'
+            proguardFiles 'proguard-rules.pro'
         }
     }
     buildFeatures {
@@ -27,6 +27,10 @@ android {
     }
 
     namespace 'de.hambuch.voronoiapp'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
 }
 
 dependencies {

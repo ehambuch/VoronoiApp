@@ -1,0 +1,50 @@
+<!doctype html public "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+<META name="description" content="VoroBench creates voronoi diagrams and other geometric data structures">
+<META name="keywords" content="Voronoi, Delaunay, VoroBench, Java, convex hull, konvexe H&uuml;lle">
+<TITLE>VoroBench - einfache Erstellung und Programmierung von Voronoi-Diagrammen</TITLE>
+</HEAD>
+<BODY BGCOLOR="#ffdddd">
+<CENTER>
+<H2>VoroBench</H2>
+</CENTER>
+<CENTER>
+<H3>Erstellung von Voronoi-Diagrammen</H3>
+</CENTER>
+<P>
+Im Rahmen meiner Diplomarbeit stehe ich u.a. vor dem Problem, verschiedene Formen von Voronoidiagrammen und verwandten Strukturen (Delaunay-Triangulation, konvexe H&uuml;lle etc.) zu programmieren und (was ebenso wichtig ist) in meine Arbeit als Grafik einzubinden.
+<P>
+Aus diesem Grund entsteht das Programm <B>VoroBench</B>. VoroBench stellt ein komfortables <EM>Framework</EM> zur Verf&uuml;gung, auf dessen Basis sich verschiedene Algorithmen einfach implementieren und die Daten anschlie&szlig;end in verschiedenen Formaten exportieren lassen.
+Sowohl die <EM>Algorithmus</EM>, als auch die <EM>Export</EM>-Schnittstellen sind offen gelegt, so da&szlig; weitere Verfahen jederzeit (ohne Neukompilieren des gesamten Programms) eingef&uuml;gt werden. Weiterhin steht eine ausf&uuml;hrliche Dokumentation der Schnittstellen und der Algorithmen (z.B. konvexe H&uuml;lle in 3D etc.) zur Verf&uuml;gung, so da&szlig; jeder beliebige Erweiterungen programmieren kann.
+<P>
+Konkret sind bisher folgende Algorithmen implementiert:
+<UL>
+<LI>Delaunay-Triangulation</LI>
+<LI>Voronoi-Diagramm</LI>
+<LI>farthest-point Voronoidiagramm</LI>
+<LI>Konvexe H&uuml;lle</LI>
+<LI>Konvexe H&uuml;lle in 3D</LI>
+<LI><EM>Voronoi-Diagramm der Ordnungen 2 und 3</EM> - in Arbeit</LI>
+</UL>
+<P>
+<IMG SRC="vorpic1.gif" WIDTH="200" HEIGHT="100" ALT="Voronoi"><IMG SRC="vorpic2.gif" WIDTH="200" HEIGHT="100" ALT="Konvexe H&uuml;lle"><IMG SRC="vorpic3.gif" WIDTH="200" HEIGHT="100" ALT="Delaunay">
+<P>
+Die fertigen berechneten Diagramme lassen sich &uuml;ber die Export-Schnittstelle in folgenden Formaten abspeichern:
+<UL>
+<LI>GIF (Grafik)</LI>
+<LI>XFIG 3.2 (Vektorzeichenprogramm)</LI>
+<LI>ASCII</LI>
+</UL>
+Mittels <EM>xfig</EM> (dem bekannten Unix-Zeichenprogramm) lassen sich die Daten nachbearbeiten und zwecks Einbinden in Dokumente in <EM>LaTeX</EM>, <EM>Postscript</EM> etc. abspeichern. So lassen sich die Abbildungen leicht in z.B. Diplomarbeiten einf&uuml;gen.
+<P>
+Das Programm ist vollst&auml;ndig in <A HREF="http://java.sun.com">Java 1.2</A> geschrieben und besitzt eine komfortable Swing-Oberfl&auml;che.
+<P>
+Eine Beta-Version (mit noch einigen kleinen Fehlern) ist schon zum Download verf&uuml;gbar: <A HREF="VoroBench.zip">VoroBench.zip</A> (~80 kB). Eine fertige Version incl. Dokumentation wird sicher gegen Ende des Jahres ver&ouml;ffentlicht.
+<P>
+Wer schon vorher weitere Infos w&uuml;nscht, der m&ouml;ge mir eine eMail schreiben!
+<HR>
+eMail: <A HREF="mailto:Eric.Hambuch@fernuni-hagen.de">Eric.Hambuch@fernuni-hagen.de</A>, &copy; 2000.
+Letzte &Auml;nderung: 1.10.2000
+</BODY>
+</HTML>
